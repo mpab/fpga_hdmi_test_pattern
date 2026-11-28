@@ -12,6 +12,7 @@ safe_cp() {
 	pinf "copied\n $1\n $2\n"
 }
 
+# TODO: PATH/MYCORE_V used in multiple places - move to env
 MYCORE_V="mycore.v"
 PROJECT_CORE_SRC="${MB_MISTER_PLATFORM_HDL_PATH}${MYCORE_V}"
 if [ ! -f "$PROJECT_CORE_SRC" ]; then

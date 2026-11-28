@@ -12,7 +12,7 @@ static void print_row(long long tick, const Vtest& hw) {
     std::cout << tick << ',' << (unsigned)hw.beam_x << ',' << (unsigned)hw.beam_y << ','
               << (unsigned)hw.h_sync << ',' << (unsigned)hw.v_sync << ','
               << (unsigned)hw.h_blank << ',' << (unsigned)hw.v_blank << ','
-              << (unsigned)hw.de << ',' << (unsigned)hw.frame_start << ','
+              << (unsigned)hw.beam_active << ',' << (unsigned)hw.frame_start << ','
               << (unsigned)hw.line_start << ',' << (unsigned)hw.beam_at_zero << ','
               << (unsigned)hw.rgb_data << '\n';
 }

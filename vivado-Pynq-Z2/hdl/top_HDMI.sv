@@ -20,7 +20,7 @@ module top_hdmi (
   logic pixel_clk, tmds_clk;
 
   hdmi_clk_gen u_clk_gen (
-    .*,
+      .*,
       .sys_clk_125m(sys_clk)
   );
 
@@ -37,8 +37,8 @@ module top_hdmi (
   assign pixel_rst_n = rst_sync_chain[2];
   assign serdes_rst  = ~rst_sync_chain[2];  // Active-high synchronous release
 
-  // Video timing signals (de, beam_x, beam_y, ...)
-  logic h_sync, v_sync, h_blank, v_blank, de;
+  // Video timing signals (beam_active, beam_x, beam_y, ...)
+  logic h_sync, v_sync, h_blank, v_blank, beam_active;
   logic [11:0] beam_x, beam_y;
   logic beam_at_zero;
   logic frame_start, line_start;
@@ -57,7 +57,7 @@ module top_hdmi (
       .pixel_rst_n(pixel_rst_n),
       .vd         (rgb_data[7:0]),
       .cd         ({v_sync, h_sync}),
-      .vde        (de),
+      .vde        (beam_active),
       .tmds_out   (tmds_blue)
   );
 
@@ -67,7 +67,7 @@ module top_hdmi (
       .pixel_rst_n(pixel_rst_n),
       .vd         (rgb_data[15:8]),
       .cd         (2'b00),
-      .vde        (de),
+      .vde        (beam_active),
       .tmds_out   (tmds_green)
   );
 
@@ -77,7 +77,7 @@ module top_hdmi (
       .pixel_rst_n(pixel_rst_n),
       .vd         (rgb_data[23:16]),
       .cd         (2'b00),
-      .vde        (de),
+      .vde        (beam_active),
       .tmds_out   (tmds_red)
   );
 

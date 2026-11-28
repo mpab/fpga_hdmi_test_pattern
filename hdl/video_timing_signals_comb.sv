@@ -11,7 +11,7 @@ module video_timing_signals_comb (
     output logic                               v_sync,
     output logic                               h_blank,
     output logic                               v_blank,
-    output logic                               de,            // device enable
+    output logic                               beam_active,   // beam is drawing
     output logic [globals_pkg::COORD_BITS-1:0] beam_x,
     output logic [globals_pkg::COORD_BITS-1:0] beam_y,
     output logic                               beam_at_zero,
@@ -37,7 +37,7 @@ module video_timing_signals_comb (
   assign v_sync = (beam_y >= (cfg.v_res + cfg.v_fp)) &&
                 (beam_y < (cfg.v_res + cfg.v_fp + cfg.v_sync)) ?
                 cfg.v_pol : !cfg.v_pol;
-  assign de = (beam_x < cfg.h_res) && (beam_y < cfg.v_res);
+  assign beam_active = (beam_x < cfg.h_res) && (beam_y < cfg.v_res);
 
   always_ff @(posedge pixel_clk or negedge pixel_rst_n) begin
     if (!pixel_rst_n) begin

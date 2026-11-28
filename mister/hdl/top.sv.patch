@@ -1,7 +1,7 @@
 130d129
 < wire [7:0] video;
 146a146
->   .buttons(buttons),
+> 	.buttons(buttons),
 156c156
 < 	.video(video)
 ---

@@ -73,9 +73,9 @@ static inline int _main(int argc, char *argv[]) {
     // cycle the clock
     cycle(hw);
 
-    // SDL_Log("hw.de: %d, hw.beam_x: %d, hw.beam_y: %d", hw.de, hw.beam_x,
+    // SDL_Log("hw.beam_active: %d, hw.beam_x: %d, hw.beam_y: %d", hw.beam_active, hw.beam_x,
     // hw.beam_y);
-    if (hw.de) {
+    if (hw.beam_active) {
       // minx = (hw.beam_x > minx) ? minx : hw.beam_x;
       // maxx = (hw.beam_x < maxx) ? maxx : hw.beam_x;
       // miny = (hw.beam_y > miny) ? miny : hw.beam_y;

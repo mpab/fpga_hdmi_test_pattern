@@ -14,7 +14,7 @@ module sim (
     input  wire                     pixel_rst_n,  // synchronized to pixel_clk
     output logic                    h_sync,
     output logic                    v_sync,
-    output logic                    de,           // display enable
+    output logic                    beam_active,  // beam is drawing
     output logic [  COORD_BITS-1:0] beam_x,
     output logic [  COORD_BITS-1:0] beam_y,
     output logic                    frame_start,
@@ -46,10 +46,10 @@ module sim (
   assign v_total = cfg.v_total;
 
   // one-hot button/resolution select
-  localparam B0   = 4'b0001;
-  localparam B1   = 4'b0010;
-  localparam B2   = 4'b0100;
-  localparam B3   = 4'b1000;
+  localparam logic [3:0] B0 = 4'b0001;
+  localparam logic [3:0] B1 = 4'b0010;
+  localparam logic [3:0] B2 = 4'b0100;
+  localparam logic [3:0] B3 = 4'b1000;
 
   // last valid button press/current LED pattern
   reg [3:0] btn_latch;

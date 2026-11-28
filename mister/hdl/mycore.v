@@ -25,7 +25,7 @@ module mycore (
   import globals_pkg::*;
   import video_timing_pkg::*;
 
-  logic de, frame_start, line_start;
+  logic beam_active, frame_start, line_start;
   logic [globals_pkg::COORD_BITS-1:0] beam_x;
   logic [globals_pkg::COORD_BITS-1:0] beam_y;
   logic [1:0] res_sel;
@@ -35,7 +35,7 @@ module mycore (
   assign user_button = buttons[1];
   // A real pixel clock signal: full sys-clock rate for forced scandoubler,
   // half rate otherwise. ce_pix remains the CE_PIXEL enable signal.
-  assign pixel_clk = scandouble ? clk : ce_pix;
+  assign pixel_clk   = scandouble ? clk : ce_pix;
 
   // Advance the pixel clock even while reset is held.  The reset-release logic
   // in reference-top.sv depends on the zero beam signal from vts, which can
@@ -59,7 +59,7 @@ module mycore (
       .v_sync(VSync),
       .h_blank(HBlank),
       .v_blank(VBlank),
-      .de(de),
+      .beam_active(beam_active),
       .beam_x(beam_x),
       .beam_y(beam_y),
       .beam_at_zero(hvcnt_atzero),
@@ -77,7 +77,7 @@ module mycore (
       .pattern_sel(pattern_sel),
       .h_sync(HSync),
       .v_sync(VSync),
-      .de(de),
+      .beam_active(beam_active),
       .beam_x(beam_x),
       .beam_y(beam_y),
       .frame_start(frame_start),

@@ -11,7 +11,7 @@ module video_timing_signals_registered (
     output logic                               v_sync,
     output logic                               h_blank,
     output logic                               v_blank,
-    output logic                               de,            // device enable
+    output logic                               beam_active,   // beam is drawing
     output logic [globals_pkg::COORD_BITS-1:0] beam_x,
     output logic [globals_pkg::COORD_BITS-1:0] beam_y,
     output logic                               beam_at_zero,
@@ -29,12 +29,12 @@ module video_timing_signals_registered (
   always_ff @(posedge pixel_clk or negedge pixel_rst_n) begin
     if (!pixel_rst_n) begin
       // Reset defaults: counters and beam coordinates go to zero;
-      // display enable and frame/line starts are cleared.
+      // beam is drawing and frame/line starts are cleared.
       hc <= 0;
       vc <= 0;
       beam_x <= 0;
       beam_y <= 0;
-      de <= 0;
+      beam_active <= 0;
       frame_start <= 0;
       line_start <= 0;
       // Reset is a special blanking/control state, not normal beam-position logic:
@@ -47,7 +47,7 @@ module video_timing_signals_registered (
       v_sync <= cfg.v_pol;
     end else begin
       // emit the signal for the current clock position
-      de <= (hc < cfg.h_res) && (vc < cfg.v_res);
+      beam_active <= (hc < cfg.h_res) && (vc < cfg.v_res);
       frame_start <= (vc == cfg.v_total - 1) && (hc == cfg.h_total - 1);
       line_start <= (hc == cfg.h_total - 1);
       beam_at_zero <= (hc == 0) && (vc == 0);

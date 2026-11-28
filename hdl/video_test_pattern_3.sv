@@ -9,7 +9,7 @@ module video_test_pattern_3 (
     input  logic [                           1:0] res_sel,
     input  logic                                  h_sync,
     input  logic                                  v_sync,
-    input  logic                                  de,           // display enable
+    input  logic                                  beam_active,  // beam is drawing
     input  logic [   globals_pkg::COORD_BITS-1:0] beam_x,
     input  logic [   globals_pkg::COORD_BITS-1:0] beam_y,
     input  logic                                  frame_start,

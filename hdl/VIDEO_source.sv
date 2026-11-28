@@ -10,7 +10,7 @@ module video_source (
     input  logic [                          1:0] pattern_sel,
     input  logic                                 h_sync,
     input  logic                                 v_sync,
-    input  logic                                 de,           // display enable
+    input  logic                                 beam_active,  // beam is drawing
     input  logic [  globals_pkg::COORD_BITS-1:0] beam_x,
     input  logic [  globals_pkg::COORD_BITS-1:0] beam_y,
     input  logic                                 frame_start,
@@ -32,11 +32,7 @@ module video_source (
   // But if so, then this design must be reviewed.
   localparam logic [COORD_BITS-1:0] PIPELINE_CLK_DELAY = 2;
   video_timing_pkg::coord_t pattern_pos;
-  assign pattern_pos = get_beam_lookahead(
-      '{beam_x, beam_y},
-      cfg,
-      PIPELINE_CLK_DELAY
-  );
+  assign pattern_pos = get_beam_lookahead('{beam_x, beam_y}, cfg, PIPELINE_CLK_DELAY);
 
   logic [3*COLOR_BITS-1:0] tp0_rgb;
   video_test_pattern_0 tp0 (
