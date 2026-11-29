@@ -31,11 +31,12 @@ module mycore (
   logic [1:0] res_sel;
   logic [1:0] pattern_sel;
   logic user_button;
-  logic pixel_clk;
   assign user_button = buttons[1];
+
+  logic pixel_clk;
   // A real pixel clock signal: full sys-clock rate for forced scandoubler,
   // half rate otherwise. ce_pix remains the CE_PIXEL enable signal.
-  assign pixel_clk   = scandouble ? clk : ce_pix;
+  assign pixel_clk = scandouble ? clk : ce_pix;
 
   // Advance the pixel clock even while reset is held.  The reset-release logic
   // in reference-top.sv depends on the zero beam signal from vts, which can

@@ -200,3 +200,9 @@ Compile HDL with Verilator and verify port wiring explicitly. A successful Veril
 - If output is kept inside the repository working tree, it must be excluded from tracked repository content.
 - `make clean` should remove generated test output.
 - The test source tree should contain only harness source files, not build artifacts.
+
+## Enable git hooks
+
+```sh
+git config core.hooksPath .githooks
+```

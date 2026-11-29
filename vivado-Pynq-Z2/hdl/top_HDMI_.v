@@ -12,7 +12,7 @@
 module top_hdmi_ (
     (* X_INTERFACE_PARAMETER = "FREQ_HZ 125000000" *)
     input wire sys_125M_clk,
-    input wire sys_reset_n,
+    input wire sys_rst_n,
     output wire [2:0] hdmi_tx_d_p,
     output wire [2:0] hdmi_tx_d_n,
     //
@@ -45,8 +45,8 @@ module top_hdmi_ (
   reg [1:0] res_sel;
 
   // crude debounce
-  always @(posedge sys_125M_clk or negedge sys_reset_n) begin
-    if (~sys_reset_n) begin
+  always @(posedge sys_125M_clk or negedge sys_rst_n) begin
+    if (~sys_rst_n) begin
       btnq0 <= BOFF;
       btnq1 <= BOFF;
       btnq2 <= BOFF;
@@ -60,8 +60,8 @@ module top_hdmi_ (
   end
 
   // button press handler
-  always @(posedge sys_125M_clk or negedge sys_reset_n) begin
-    if (~sys_reset_n) begin
+  always @(posedge sys_125M_clk or negedge sys_rst_n) begin
+    if (~sys_rst_n) begin
       // NOTE: these should be in synch
       btn_latch <= B1;
       res_sel   <= 1;
@@ -88,7 +88,7 @@ module top_hdmi_ (
   reg clk_locked;  // will be used for RGB LED feature
   top_hdmi hdmi (
       .sys_125M_clk(sys_125M_clk),
-      .sys_rst_n(sys_reset_n),
+      .sys_rst_n(sys_rst_n),
       .res_sel(res_sel),
       .pattern_sel(sw),
       .hdmi_tx_d_p(hdmi_tx_d_p),
