@@ -19,6 +19,6 @@ module test (
 );
   import globals_pkg::*;
 
-  video_timing_signals_registered vts (.*);
+  video_timing_signals vts (.*);
   video_source vs (.*);
 endmodule

@@ -63,7 +63,7 @@ hdmi_clk_gen u_clk_gen (
 or:
 
 ```sv
-video_timing_signals_registered vts (
+video_timing_signals vts (
     .*,
     .beam_at_zero(hvcnt_atzero)
 );
@@ -153,7 +153,7 @@ tmds_oserdes_10to1 u_ser_blue (...);
 Short domain names such as `vts` and `vs` are acceptable for brevity where repeating a long module name is unwieldy:
 
 ```sv
-video_timing_signals_registered vts (...);
+video_timing_signals vts (...);
 video_source vs (...);
 ```
 

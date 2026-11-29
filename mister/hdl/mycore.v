@@ -51,7 +51,7 @@ module mycore (
     pattern_sel <= (pattern_sel == 3) ? 0 : pattern_sel + 1;
   end
 
-  video_timing_signals_registered vts (
+  video_timing_signals vts (
       .pixel_clk(pixel_clk),
       .pixel_rst_n(~reset),
       .res_sel(res_sel),

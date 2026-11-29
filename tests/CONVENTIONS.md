@@ -102,7 +102,7 @@ Implicit matching is preferred because any name or type variance is trapped at c
 Use explicit port connections only where the wrapper must adapt across domains, i.e. where the referenced module’s port names differ from the wrapper’s names:
 
 ```sv
-video_timing_signals_registered vts (
+video_timing_signals vts (
     .*,
     .beam_at_zero(hvcnt_atzero)
 );

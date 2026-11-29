@@ -746,7 +746,7 @@ proc create_root_design { parentCell } {
 
   # Create port connections
   connect_bd_net -net btn_0_1 [get_bd_ports btn] [get_bd_pins top_hdmi_0/btn]
-  connect_bd_net -net processing_system7_0_FCLK_CLK0 [get_bd_pins processing_system7_0/FCLK_CLK0] [get_bd_pins top_hdmi_0/sys_clk]
+  connect_bd_net -net processing_system7_0_FCLK_CLK0 [get_bd_pins processing_system7_0/FCLK_CLK0] [get_bd_pins top_hdmi_0/sys_125M_clk]
   connect_bd_net -net processing_system7_0_FCLK_RESET0_N [get_bd_pins processing_system7_0/FCLK_RESET0_N] [get_bd_pins top_hdmi_0/sys_reset_n]
   connect_bd_net -net sw_0_1 [get_bd_ports sw] [get_bd_pins top_hdmi_0/sw]
   connect_bd_net -net top_hdmi_0_hdmi_tx_clk_n [get_bd_pins top_hdmi_0/hdmi_tx_clk_n] [get_bd_ports hdmi_tx_clk_n]

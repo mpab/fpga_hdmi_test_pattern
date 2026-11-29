@@ -1,9 +1,9 @@
 `timescale 1ns / 1ps
 // ============================================================================
-// File: video_timing_signals_registered.sv
+// File: video_timing_signals.sv
 // Description: Multi-resolution VESA/CEA video timing signals generator.
 // ============================================================================
-module video_timing_signals_registered (
+module video_timing_signals (
     input  logic                               pixel_clk,
     input  logic                               pixel_rst_n,   // synchronized to pixel_clk
     input  logic [                        1:0] res_sel,

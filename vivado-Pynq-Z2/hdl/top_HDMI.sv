@@ -6,7 +6,7 @@
 //              - 3x TMDS 8b/10b encoders + 4x 10:1 DDR OSERDESE2/OBUFDS channels
 // ============================================================================
 module top_hdmi (
-    input  logic       sys_clk,        // 125 MHz board clock (H16)
+    input  logic       sys_125M_clk,   // 125 MHz board clock (H16)
     input  logic       sys_rst_n,
     input  logic [1:0] res_sel,        // 2-bit resolution selector (0..3 valid modes)
     input  logic [1:0] pattern_sel,    // video test card pattern
@@ -19,10 +19,7 @@ module top_hdmi (
   // Programmable Base & Derived Clocks
   logic pixel_clk, tmds_clk;
 
-  hdmi_clk_gen u_clk_gen (
-      .*,
-      .sys_clk_125m(sys_clk)
-  );
+  hdmi_clk_gen u_clk_gen (.*);
 
   // Synchronous Reset Bridge into pixel_clk domain (CRITICAL for OSERDESE2)
   logic [2:0] rst_sync_chain;
@@ -42,7 +39,7 @@ module top_hdmi (
   logic [11:0] beam_x, beam_y;
   logic beam_at_zero;
   logic frame_start, line_start;
-  video_timing_signals_registered vts (.*);
+  video_timing_signals vts (.*);
 
   logic [23:0] rgb_data;
   // Pattern Generator(s)

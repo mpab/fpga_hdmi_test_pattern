@@ -5,7 +5,7 @@
 //              PixelClk (1x) and TmdsClk (5x DDR) on dedicated BUFGs.
 // ============================================================================
 module hdmi_clk_gen (
-    input  logic       sys_clk_125m,  // Board 125 MHz oscillator (H16)
+    input  logic       sys_125M_clk,  // Board 125 MHz oscillator (H16)
     input  logic       sys_rst_n,     // Active-low async reset
     input  logic [1:0] res_sel,       // Video resolution selector
     output logic       pixel_clk,     // 1x Pixel Clock (BUFG)
@@ -16,9 +16,9 @@ module hdmi_clk_gen (
   import hdmi_clk_gen_pkg::*;
   localparam [1:0] RES_DEFAULT = RES_800x600_60;
 
-  // Synchronize res_sel into sys_clk_125m domain and detect changes
+  // Synchronize res_sel into sys_125M_clk domain and detect changes
   logic [1:0] res_sync_0, res_sync_1, mode_active;
-  always_ff @(posedge sys_clk_125m or negedge sys_rst_n) begin
+  always_ff @(posedge sys_125M_clk or negedge sys_rst_n) begin
     if (!sys_rst_n) begin
       res_sync_0 <= RES_DEFAULT;
       res_sync_1 <= RES_DEFAULT;
@@ -98,7 +98,7 @@ module hdmi_clk_gen (
     endcase
   end
 
-  always_ff @(posedge sys_clk_125m or negedge sys_rst_n) begin
+  always_ff @(posedge sys_125M_clk or negedge sys_rst_n) begin
     if (!sys_rst_n) begin
       state       <= ST_IDLE;
       mode_active <= RES_DEFAULT;  // default, should be changed as soon as res_sel settles
@@ -216,11 +216,11 @@ module hdmi_clk_gen (
       .LOCKED      (mmcm_locked_raw),
       .PSDONE      (),
       .CLKFBIN     (clkfb_buf),
-      .CLKIN1      (sys_clk_125m),
+      .CLKIN1      (sys_125M_clk),
       .CLKIN2      (1'b0),
       .CLKINSEL    (1'b1),
       .DADDR       (daddr),
-      .DCLK        (sys_clk_125m),
+      .DCLK        (sys_125M_clk),
       .DEN         (den),
       .DI          (di),
       .DWE         (dwe),

@@ -80,7 +80,7 @@ module sim (
   end
 
   logic h_blank, v_blank, beam_at_zero;
-  video_timing_signals_registered vts (.*);
+  video_timing_signals vts (.*);
 
   video_source vs (
       .*,
