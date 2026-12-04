@@ -33,6 +33,9 @@ These are generated from:
 
 Makefiles should source `env.mk` rather than hard-code environment values.
 
+Host-specific files matching the stem `env/host_*` are user-configured and by default are not be versioned as they can contain sensitive information.
+Other `host_*` files (`mister/host_mister`, `pynq/host_pynq`, ...) are examples which should be copied to /env/host_* by the user and edited as required.
+
 ## Coding Standards: SystemVerilog
 
 ### Module structure
@@ -129,6 +132,47 @@ import video_timing_pkg::*;
 
 Use `typedef struct packed` for configuration records and `localparam` arrays for precomputed configurations.
 
+### ROM initialization and toolchain compatibility
+
+Prefer numeric selectors over string selectors for initialization and configuration:
+
+```sv
+parameter logic [2:0] INIT_KIND = 3'd0,
+parameter string INIT_F = ""
+```
+
+Use the numeric selector for branching, not a string comparison:
+
+```sv
+if (INIT_KIND == 3'd1) begin
+    $display("Create rom_sync with init file '%s'.", INIT_F);
+    $readmemh("text_greet.mem", memory);
+end else if (INIT_KIND == 3'd2) begin
+    $display("Create rom_sync with init file '%s'.", INIT_F);
+    $readmemh("font_unscii_8x8_latin_uc.mem", memory);
+end
+```
+
+Rules:
+
+- Do not compare a `string` parameter with `""` or with an integer to select a branch. Vivado can reject this as an illegal string comparison.
+- Do not pass a `string` parameter directly to `$readmemh`. Quartus 17.0.2 can reject it with an aggregate-value error.
+- Use literal `.mem` filenames in `$readmemh` so Quartus, Verilator, and Vivado can compile the same source.
+- Keep string parameters only for messages, records, or user-facing metadata when the toolchain supports them; do not use them as the selector for `$readmemh`.
+- Define selector values as named constants where the choice recurs:
+
+```sv
+localparam logic [2:0] INIT_TEXT = 3'd1;
+localparam logic [2:0] INIT_FONT = 3'd2;
+```
+
+- Declare parameter storage types explicitly:
+
+```sv
+parameter logic [2:0] FONT_KIND = 3'd0,
+parameter logic [0:0] INIT_PAL = 1'd0
+```
+
 ### Naming conventions
 
 Use consistent signal names across modules:
@@ -158,6 +202,20 @@ video_source vs (...);
 ```
 
 Use uppercase names for constants and configuration identifiers.
+
+Prefer constants to magic numbers.
+
+- Define shared constants in `globals_pkg` or the relevant package; use `localparam` for module-local constants.
+- Use named constants for fixed widths, bit counts, limits, offsets, and repeated configuration values.
+- Derive related constants from one another instead of duplicating literals:
+
+```sv
+localparam int CHAN_x1_BITS = 4;
+localparam int CHAN_x3_BITS = 3 * CHAN_x1_BITS;
+```
+
+- Use constants in declarations, casts, port widths, and parameter defaults.
+- Literals are acceptable where the number is the domain value itself, such as a bit flag, colour value, or reset value. Use a named constant when that value recurs or represents a reusable setting.
 
 ### Timescale and warnings
 

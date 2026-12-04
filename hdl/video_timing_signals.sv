@@ -4,19 +4,19 @@
 // Description: Multi-resolution VESA/CEA video timing signals generator.
 // ============================================================================
 module video_timing_signals (
-    input  logic                               pixel_clk,
-    input  logic                               pixel_rst_n,   // synchronized to pixel_clk
-    input  logic [                        1:0] res_sel,
-    output logic                               h_sync,
-    output logic                               v_sync,
-    output logic                               h_blank,
-    output logic                               v_blank,
-    output logic                               beam_active,   // beam is drawing
-    output logic [globals_pkg::COORD_BITS-1:0] beam_x,
-    output logic [globals_pkg::COORD_BITS-1:0] beam_y,
-    output logic                               beam_at_zero,
-    output logic                               frame_start,
-    output logic                               line_start
+    input wire pixel_clk,
+    input wire pixel_rst_n,
+    input wire [1:0] res_sel,
+    output logic beam_active,  // beam is drawing, synonym for vde
+    output logic beam_at_zero,
+    output logic h_sync,
+    output logic v_sync,
+    output logic h_blank,
+    output logic v_blank,
+    output logic frame_start,
+    output logic line_start,
+    output logic signed [globals_pkg::COORD_BITS-1:0] beam_x,
+    output logic signed [globals_pkg::COORD_BITS-1:0] beam_y
 );
   import globals_pkg::*;
   import video_timing_pkg::*;

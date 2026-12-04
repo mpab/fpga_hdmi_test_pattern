@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-FP=$(realpath $0) ; PTH=$(dirname "${FP}") ; ENV_SH="${PTH}/env.sh" ; . "${ENV_SH}"
+FP=$(realpath $0) && PTH=$(dirname $(dirname "${FP}")) && ENV_SH="${PTH}/env.sh" && . "${ENV_SH}"
+[ "$?" != 0 ] && echo "ERROR in $0" && exit
 
 XILINX_CMD=$(command -v xilinx-use)
 [ -z "${XILINX_CMD}" ] && perr "xilinx-use utility is required to run this script\n" && exit
 
 check_build () {
-  . xilinx-use "$1" >/dev/null
-  CI_LOG="${MB_APP_OUT_PDIR}/$0-$1.log"
+  . xilinx-use "$1"
+  LSTEM=$(basename $0)
+  CI_LOG="${MB_APP_OUT_PDIR}/${LSTEM}-$1.log"
   rm -rf "${CI_LOG}"
   VIV_LOG="${MB_APP_OUT_PDIR}/vivado.log"
   rm -rf "${VIV_LOG}"

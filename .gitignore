@@ -1,10 +1,10 @@
 out/
 __pycache__/
 env/host_*
+.Xil/
+obj_dir/
 *.jou
 *.log
 *.str
-.Xil/
 .clangd
 .clang-format
-obj_dir

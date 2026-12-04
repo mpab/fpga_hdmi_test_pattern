@@ -28,6 +28,7 @@ apply_env_override () {
 }
 
 save_env_override
-FP=$(realpath $0) ; PTH=$(dirname $(dirname "${FP}")) ; ENV_SH="${PTH}/env.sh" ; . "${ENV_SH}"
+FP=$(realpath $0) && PTH=$(dirname $(dirname "${FP}")) && ENV_SH="${PTH}/env.sh" && . "${ENV_SH}"
+[ "$?" != 0 ] && echo "ERROR in $0" && exit
 apply_env_override
 mkdir -p "${MB_APP_OUT_PDIR}" ; cd "${MB_APP_OUT_PDIR}" || exit

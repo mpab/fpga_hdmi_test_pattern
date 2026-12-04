@@ -1,12 +1,16 @@
 ## Quick Start
 
 ```sh
+
+# To build all valid targets
+make
+
 # To build for Xilinx/AMD (vivado/vitis)
 # (defaults to Pynq-Z2)
 make -f xilinx.mk
 
 # To build for mister (quartus)
-make -f verilator/Makefile
+make -f mister/Makefile
 
 # To build for Verilator
 make -f verilator/Makefile
@@ -68,6 +72,18 @@ XILINX_VERSION=$(vivado -version | grep "vivado v" | sed "s/^.*vivado v//" | sed
 ### mister platform (DE10 Nano)
 
 quartus toolchain and quartus_sh on the path (version 17 recommended)
+
+#### mister platform (DE10 Nano) - interact with mister target
+
+Configure mister host in ./env/host_mister
+
+```sh
+# ssh to mister host
+./mister/ssh-host.sh
+
+# copy bitstream to mister host ./media/fat/_PROJECT/
+./mister/scp-to-host.sh
+```
 
 ### verilator simulation platform
 

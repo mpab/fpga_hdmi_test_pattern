@@ -1,8 +1,8 @@
 env_mk := $(realpath $(dir $(lastword $(MAKEFILE_LIST)))../..)/env.mk
 include $(env_mk)
 
-VFLAGS = -O3 --x-assign fast --x-initial fast --noassert -Wno-fatal
-CFLAGS = -std=c++17 -D_GLIBCXX_USE_CXX11_ABI=0 -O3 -DNDEBUG
+VFLAGS := -O3 --x-assign fast --x-initial fast --noassert -Wno-fatal
+CFLAGS := -std=c++17 -D_GLIBCXX_USE_CXX11_ABI=0 -O3 -DNDEBUG
 
 TEST_PATH := $(dir $(realpath $(firstword $(MAKEFILE_LIST))))
 TEST_SLUG := $(shell basename $(abspath $(dir $(MAKEFILE_LIST))))
@@ -18,7 +18,7 @@ test: test.exe
 
 %.mk: $(TEST_SRC_PATH)%.sv
 	mkdir -p $(TESTS_OUT_PDIR)
-	verilator $(VFLAGS) -Mdir $(OBJ_DIR) -I$(MB_APP_HDL_PATH) -I$(TEST_SRC_PATH) \
+	verilator $(VFLAGS) -Mdir $(OBJ_DIR) -I$(TEST_SRC_PATH) -I$(MB_APP_HDL_PATH) \
 		-cc $< --exe $(TEST_SRC_PATH)$*.cpp -o $*.exe \
 		-CFLAGS "$(CFLAGS)"
 
