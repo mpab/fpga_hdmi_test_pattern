@@ -3,8 +3,10 @@ import vitis
 import traceback
 import logging
 import os
+import sys
 
 client = None
+exit_code = 0
 try:
     client = vitis.create_client()
     client.set_workspace(path=_env.MB_VITIS_OUT_DIR)
@@ -29,5 +31,10 @@ try:
 
 except Exception as e:
     logging.error(traceback.format_exc())
+    exit_code = 1
 
-client.close()
+finally:
+    if client is not None:
+        client.close()
+
+sys.exit(exit_code)

@@ -2,17 +2,83 @@
 (return 0 2>/dev/null) && QUIT="return" || QUIT="exit"
 [ -z "${MB_APP_ROOT}" ] && echo "bad MB_APP_ROOT" && $QUIT
 
+# Xilinx's bundled cmake needs libssl.so.10/libcrypto.so.10. Its ldlibpath.sh
+# mis-detects this Ubuntu WSL host (unquoted ID=ubuntu in /etc/os-release and
+# no lsb_release), selecting libs/Default. Prefer the bundled libs directory
+# that actually contains libssl.so.10.
+#
+# This workaround applies only to the Python Vitis path: the Python APIs invoke
+# Xilinx's bundled CMake, while xsct/TCL does not. It is also Linux-specific,
+# because the bundled CMake/lnx64 path is Linux.
+#
+# Xilinx ships separate CMake library dirs per Linux flavor, e.g.:
+#   libs/Rhel/9/libssl.so.10
+#   libs/Ubuntu/libssl.so.10
+# A plain find for libssl.so.10 can match both, so select the current OS flavor.
+linux_distro_flavor () {
+  local name stem
+  name=$(eval "(lsb_release -ds || cat /etc/*release || uname -om) 2>/dev/null" \
+    | head -n1 | sed -e 's/PRETTY_NAME=//' -e 's/NAME=//' -e 's/DISTRIB_ID=//' -e 's/DISTRIB_RELEASE=//' -e 's/"//g' -e 's/ /-/g' -e 's/\//-/g')
+  stem=${name%%-*}
+  case "$stem" in
+    Ubuntu) printf 'Ubuntu\n' ;;
+    Red|RedHat*) printf 'Rhel\n' ;;
+    SUSE|SuSE*) printf 'SuSE\n' ;;
+    *) printf 'Default\n' ;;
+  esac
+}
+
+vitis_cmake_libs_dir () {
+  local flavor libs_dir
+  [ -n "${XILINX_VITIS}" ] || return 1
+  flavor=$(linux_distro_flavor) || return 1
+  [ -n "${flavor}" ] || return 1
+  # Match the flavor directory. Some flavors nest a version dir:
+  #   Rhel/9/libssl.so.10; Ubuntu has libssl.so.10 directly.
+  for libs_dir in \
+    "${XILINX_VITIS}"/tps/lnx64/cmake-*/libs/"${flavor}"/*/libssl.so.10 \
+    "${XILINX_VITIS}"/tps/lnx64/cmake-*/libs/"${flavor}"/libssl.so.10; do
+    [ -f "${libs_dir}" ] || continue
+    printf '%s\n' "$(dirname "${libs_dir}")"
+    return 0
+  done
+  return 1
+}
+
+vitis_python_env () {
+  local libs_dir
+  case "${MB_DISTRO_NAME:-}" in
+    Linux)
+      libs_dir=$(vitis_cmake_libs_dir) || return 0
+      case ":${LD_LIBRARY_PATH}:" in
+        *":${libs_dir}:"*) ;;
+        *) export LD_LIBRARY_PATH="${libs_dir}:${LD_LIBRARY_PATH}" ;;
+      esac
+      ;;
+    MINGW64_NT)
+      ;;
+    *)
+      perr "unhandled distro - ${MB_DISTRO_NAME:-}\n"
+      return 0
+      ;;
+  esac
+}
+
 vitis_tcl () {
   unset XSCT_CMD
   command -v xsct &>/dev/null && export XSCT_CMD="xsct"
   command -v xsct.bat &>/dev/null && export XSCT_CMD="xsct.bat"
-  [ -z $XSCT_CMD ] && perr "can't locate xsct.bat or xsct" && exit 1
+  [ -z "${XSCT_CMD}" ] && perr "can't locate xsct.bat or xsct" && exit 1
   "${XSCT_CMD}" "${1}" | grep -E 'ERROR:|WARNING:|INFO:|OK:'
+  return ${PIPESTATUS[0]}
 }
 
 vitis_python () {
   export PYTHONPYCACHEPREFIX="${MB_APP_OUT_PDIR}/__pycache__"
+  # CMake/libssl workaround
+  vitis_python_env
   vitis -s "${1}" | grep -E 'ERROR:|WARNING:|INFO:|OK:'
+  return ${PIPESTATUS[0]}
 }
 
 safe_cp() {

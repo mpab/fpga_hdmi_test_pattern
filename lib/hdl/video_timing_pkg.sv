@@ -1,10 +1,17 @@
 `timescale 1ns / 1ps
 // ============================================================================
 // File: video_timing_pkg.sv
-// Description: Video constants and timing parameters
+// Description: video timing & related definitions and functions
 // ============================================================================
 package video_timing_pkg;
-  import globals_pkg::*;
+  typedef enum logic [1:0] {
+    RES_640x480_60  = 2'd0,  // 25.00 MHz pixel / 125.00 MHz tmds (59.52 Hz)
+    RES_800x600_60  = 2'd1,  // 40.00 MHz pixel / 200.00 MHz tmds (60.32 Hz)
+    RES_1024x768_60 = 2'd2,  // 65.00 MHz pixel / 325.00 MHz tmds (60.00 Hz)
+    RES_1280x720_60 = 2'd3   // 75.00 MHz pixel / 375.00 MHz tmds (60.61 Hz)
+    // RES_1920x1080_30 = 2'd3   // 75.00 MHz pixel / 375.00 MHz tmds (30.30 Hz CEA-861)
+  } video_mode_e;
+  localparam int COORD_BITS = 16;
 
   typedef struct packed {
     logic [COORD_BITS-1:0] h_res;    // horizontal usable/writable pixels

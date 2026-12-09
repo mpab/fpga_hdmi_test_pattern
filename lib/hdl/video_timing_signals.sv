@@ -15,17 +15,16 @@ module video_timing_signals (
     output logic v_blank,
     output logic frame_start,
     output logic line_start,
-    output logic signed [globals_pkg::COORD_BITS-1:0] beam_x,
-    output logic signed [globals_pkg::COORD_BITS-1:0] beam_y
+    output logic signed [video_timing_pkg::COORD_BITS-1:0] beam_x,
+    output logic signed [video_timing_pkg::COORD_BITS-1:0] beam_y
 );
-  import globals_pkg::*;
   import video_timing_pkg::*;
 
   video_timing_pkg::video_timing_t cfg;
   assign cfg = get_video_timing(res_sel);
 
   // update pixel position counters and emit registered signals
-  logic [globals_pkg::COORD_BITS-1:0] hc, vc;
+  logic [video_timing_pkg::COORD_BITS-1:0] hc, vc;
   always_ff @(posedge pixel_clk or negedge pixel_rst_n) begin
     if (!pixel_rst_n) begin
       // Reset defaults: counters and beam coordinates go to zero;

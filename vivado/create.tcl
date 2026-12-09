@@ -133,6 +133,8 @@ set src_files_platform [glob -nocomplain -directory ${MB_VIVADO_PLATFORM_HDL_PAT
 add_files -norecurse -fileset sources_1 $src_files_platform
 set src_files_application [glob -nocomplain -directory ${MB_APP_HDL_PATH} -type f *]
 add_files -norecurse -fileset sources_1 $src_files_application
+set src_files_application [glob -nocomplain -directory ${MB_LIB_HDL_PATH} -type f *]
+add_files -norecurse -fileset sources_1 $src_files_application
 
 set_property -name "dataflow_viewer_settings" -value "min_width=16" -objects $obj
 

@@ -12,9 +12,8 @@ module hdmi_clk_gen (
     output logic       tmds_clk,      // 5x TMDS DDR Clock (BUFG)
     output logic       clk_locked     // High when MMCM is locked and DRP idle
 );
-  import globals_pkg::*;
-  import hdmi_clk_gen_pkg::*;
-  localparam [1:0] RES_DEFAULT = RES_800x600_60;
+  import target_pkg::*;
+  localparam [1:0] RES_DEFAULT = video_timing_pkg::RES_800x600_60;
 
   // Synchronize res_sel into sys_125M_clk domain and detect changes
   logic [1:0] res_sync_0, res_sync_1, mode_active;

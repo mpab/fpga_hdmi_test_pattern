@@ -51,9 +51,18 @@ platform generate
 puts "app create -name ${MB_VITIS_APP_OPT} -platform ${MB_VITIS_PLATFORM_OPT} -template ${MB_VITIS_APP_TCL_TEMPLATE_OPT} -domain standalone_domain -lang c"
 app create -name ${MB_VITIS_APP_OPT} -platform ${MB_VITIS_PLATFORM_OPT} -template ${MB_VITIS_APP_TCL_TEMPLATE_OPT} -domain standalone_domain -lang c
 
-# BUG: fails if no sources
-# import any sources
-importsources -name ${MB_VITIS_APP_OPT} -path ${MB_VITIS_PROJ_SRC_PATH}
+set dir "${MB_VITIS_PROJ_SRC_PATH}"
+puts "INFO: checking $dir for source files"
+set src_file_list [glob -nocomplain "$dir/*"]
+# skips e.g. .keep
+if {[llength $src_file_list] > 0} {
+  # BUG: fails if no sources
+  # import any sources
+  importsources -name ${MB_VITIS_APP_OPT} -path ${MB_VITIS_PROJ_SRC_PATH}
+  puts "INFO: imported source files from $dir"
+} else {
+  puts "INFO: $dir contains no source files"
+}
 
 # ========================================================
 # ensure all projects are added to the workspace

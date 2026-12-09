@@ -152,7 +152,7 @@ module emu (
       .VBlank(VBlank),
       .VSync (VSync),
 
-      .rgb_data({VGA_R, VGA_G, VGA_B})
+      .target_r8g8b8({VGA_R, VGA_G, VGA_B})
   );
 
   assign CLK_VIDEO = clk_sys;

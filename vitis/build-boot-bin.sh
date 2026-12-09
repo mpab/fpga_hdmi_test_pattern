@@ -9,7 +9,7 @@ check_fp () {
 check_fp MB_VITIS_FSBL_ELF_FP
 check_fp MB_VIVADO_BIT_FP
 check_fp MB_VITIS_APP_ELF_FP
-[ ! -z $FP_ERR ] && exit
+[ ! -z "${FP_ERR}" ] && exit 1
 
 if [ "$MB_DISTRO_NAME" = "MINGW64_NT" ]; then
   MB_VITIS_FSBL_ELF_FP=$(cygpath -m "${MB_VITIS_FSBL_ELF_FP}")

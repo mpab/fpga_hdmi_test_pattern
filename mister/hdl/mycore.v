@@ -20,18 +20,19 @@ module mycore (
     output reg VBlank,
     output reg VSync,
 
-    output reg [3*COLOR_BITS-1:0] rgb_data  // 3x8 bits rgb = 24 bit color
+    output reg [target_pkg::RGB_BITS-1:0] target_r8g8b8  // RGB_BITS = 3 * COLOR_BITS
 );
-  import globals_pkg::*;
-  import video_timing_pkg::*;
+  import target_pkg::*;
 
   logic beam_active, frame_start, line_start;
-  logic [globals_pkg::COORD_BITS-1:0] beam_x;
-  logic [globals_pkg::COORD_BITS-1:0] beam_y;
+  logic [video_timing_pkg::COORD_BITS-1:0] beam_x;
+  logic [video_timing_pkg::COORD_BITS-1:0] beam_y;
   logic [1:0] res_sel;
   logic [1:0] pattern_sel;
   logic user_button;
   assign user_button = buttons[1];
+  logic [app_pkg::RGB_BITS-1:0] app_rgb;
+  assign target_r8g8b8 = convert_rgb_app_to_target(app_rgb);
 
   logic pixel_clk;
   // A real pixel clock signal: full sys-clock rate for forced scandoubler,
@@ -42,7 +43,7 @@ module mycore (
   // in reference-top.sv depends on the zero beam signal from vts, which can
   // only be produced if pixel_clk is ticking during reset.
   always_ff @(posedge clk) begin
-    if (reset) res_sel <= RES_1280x720_60;
+    if (reset) res_sel <= video_timing_pkg::RES_1280x720_60;
     if (scandouble) ce_pix <= 1;
     else ce_pix <= ~ce_pix;
   end
@@ -83,7 +84,7 @@ module mycore (
       .beam_y(beam_y),
       .frame_start(frame_start),
       .line_start(line_start),
-      .rgb_data(rgb_data)
+      .rgb_data(app_rgb)
   );
 
 endmodule

@@ -12,7 +12,7 @@ static void print_row(long long tick, const Vtest& hw) {
     std::cout << tick << ',' << (unsigned)hw.ce_pix << ',' << (unsigned)hw.hvcnt_atzero << ','
               << (unsigned)hw.HBlank << ',' << (unsigned)hw.HSync << ','
               << (unsigned)hw.VBlank << ',' << (unsigned)hw.VSync << ','
-              << (unsigned)hw.rgb_data << '\n';
+              << (unsigned)hw.target_r8g8b8 << '\n';
 }
 
 static std::vector<long long> parse_ticks(const std::string& list) {

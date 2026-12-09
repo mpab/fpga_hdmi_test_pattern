@@ -11,8 +11,10 @@ env_mk := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))/env.mk
 include $(env_mk)
 
 PROJ_DIRS := vivado vitis
-.PHONY: $(PROJ_DIRS)
-all: $(PROJ_DIRS)
 
-$(PROJ_DIRS):
-	$(MAKE) -C $@
+.PHONY: all clean distclean
+
+all clean distclean:
+	@for dir in $(PROJ_DIRS); do \
+		$(MAKE) -C $$dir -f Makefile $@; \
+	done

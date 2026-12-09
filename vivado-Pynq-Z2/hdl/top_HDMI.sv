@@ -16,6 +16,9 @@ module top_hdmi (
     output logic [2:0] hdmi_tx_d_p,
     output logic [2:0] hdmi_tx_d_n
 );
+  import target_pkg::*;
+  import app_pkg::*;
+
   // Programmable Base & Derived Clocks
   logic pixel_clk, tmds_clk;
 
@@ -36,14 +39,19 @@ module top_hdmi (
 
   // Video timing signals (beam_active, beam_x, beam_y, ...)
   logic h_sync, v_sync, h_blank, v_blank, beam_active;
-  logic [11:0] beam_x, beam_y;
+  logic [video_timing_pkg::COORD_BITS-1:0] beam_x, beam_y;
   logic beam_at_zero;
   logic frame_start, line_start;
   video_timing_signals vts (.*);
 
-  logic [23:0] rgb_data;
+  logic [app_pkg::RGB_BITS-1:0] app_rgb;
+  logic [target_pkg::RGB_BITS-1:0] target_rgb;
   // Pattern Generator(s)
-  video_source vs (.*);
+  video_source vs (
+      .*,
+      .rgb_data(app_rgb)
+  );
+  assign target_rgb = convert_rgb_app_to_target(app_rgb);
 
   // 4. Three Parallel RGB 8b/10b TMDS Encoders
   logic [9:0] tmds_red, tmds_green, tmds_blue;
@@ -52,7 +60,7 @@ module top_hdmi (
   tmds_encoder u_enc_blue (
       .pixel_clk  (pixel_clk),
       .pixel_rst_n(pixel_rst_n),
-      .vd         (rgb_data[7:0]),
+      .vd         (target_rgb[7:0]),
       .cd         ({v_sync, h_sync}),
       .vde        (beam_active),
       .tmds_out   (tmds_blue)
@@ -62,7 +70,7 @@ module top_hdmi (
   tmds_encoder u_enc_green (
       .pixel_clk  (pixel_clk),
       .pixel_rst_n(pixel_rst_n),
-      .vd         (rgb_data[15:8]),
+      .vd         (target_rgb[15:8]),
       .cd         (2'b00),
       .vde        (beam_active),
       .tmds_out   (tmds_green)
@@ -72,7 +80,7 @@ module top_hdmi (
   tmds_encoder u_enc_red (
       .pixel_clk  (pixel_clk),
       .pixel_rst_n(pixel_rst_n),
-      .vd         (rgb_data[23:16]),
+      .vd         (target_rgb[23:16]),
       .cd         (2'b00),
       .vde        (beam_active),
       .tmds_out   (tmds_red)

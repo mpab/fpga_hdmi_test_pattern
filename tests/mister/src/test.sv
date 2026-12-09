@@ -16,9 +16,9 @@ module test (
     output reg VBlank,
     output reg VSync,
 
-    output reg [3*COLOR_BITS-1:0] rgb_data  // 3x8 bits rgb = 24 bit color
+    output reg [target_pkg::RGB_BITS-1:0] target_r8g8b8  // RGB_BITS = 3 * COLOR_BITS
 );
-  import globals_pkg::*;
+  import target_pkg::*;
   mycore u_mycore (.*);
 
 endmodule

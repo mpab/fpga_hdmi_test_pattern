@@ -12,6 +12,8 @@ include $(env_mk)
 
 ALL_DIRS := . $(wildcard */.)
 PROJ_DIRS := verilator vivado vitis mister
+TEST_DIRS := $(wildcard ./tests/*)
+ACTION_DIRS := $(PROJ_DIRS) $(TEST_DIRS)
 
 PROJECTS: verilator xilinx mister
 .PHONY: $(PROJECTS)
@@ -35,6 +37,12 @@ xilinx: ## build xilinx targets (vivado, then vitis)
 mister: ## build mister target
 	$(MAKE) -f mister/Makefile
 
+.PHONY: tests
+tests: ## build tests targets
+	for dir in $(TEST_DIRS); do \
+	    $(MAKE) -C $$dir; \
+	done
+
 tidy: ## delete all none-build artifacts (log files, etc.) in $(ALL_DIRS)
 	@for dir in $(ALL_DIRS); do \
 		echo tidy $$dir ; \
@@ -47,9 +55,9 @@ tidy: ## delete all none-build artifacts (log files, etc.) in $(ALL_DIRS)
 		rm -rf $$dir/*.str ; \
 	done
 
-clean: ## clean $(PROJ_DIRS)
-	for dir in $(PROJ_DIRS); do \
-	    $(MAKE) -C $$dir clean; \
+clean: ## clean $(ACTION_DIRS)
+	@for dir in $(ACTION_DIRS); do \
+		$(MAKE) -C $$dir clean; \
 	done
 
 distclean: tidy ## tidy and distclean $(PROJ_DIRS)

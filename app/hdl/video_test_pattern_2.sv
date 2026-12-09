@@ -1,0 +1,38 @@
+`timescale 1ns / 1ps
+// ============================================================================
+// File: video_test_pattern_2.sv
+// Description: Video test pattern (white border)
+// ============================================================================
+module video_test_pattern_2 (
+    input  logic                                    pixel_clk,
+    input  logic                                    pixel_rst_n,  // synchronized to pixel_clk
+    input  logic [                             1:0] res_sel,
+    input  logic                                    h_sync,
+    input  logic                                    v_sync,
+    input  logic                                    beam_active,  // beam is drawing
+    input  logic [video_timing_pkg::COORD_BITS-1:0] beam_x,
+    input  logic [video_timing_pkg::COORD_BITS-1:0] beam_y,
+    input  logic                                    frame_start,
+    input  logic                                    line_start,
+    output logic [           app_pkg::RGB_BITS-1:0] rgb_data      // RGB_BITS = 3 * COLOR_BITS
+);
+  import app_pkg::*;
+
+  video_timing_pkg::video_timing_t cfg;
+  assign cfg = get_video_timing(res_sel);
+
+  logic [app_pkg::RGB_BITS-1:0] rgb_data_comb;
+  always_comb begin
+    rgb_data_comb = (
+          (beam_x == 0) ||
+          (beam_x == cfg.h_res - 1)) ||
+          ((beam_y == 0) ||
+          (beam_y == cfg.v_res - 1)) ? RGB_WHITE : RGB_BLACK;
+  end
+
+  // NOTE: each stage of sequential logic requires +1 compensation
+  always_ff @(posedge pixel_clk) begin
+    rgb_data <= rgb_data_comb;
+  end
+
+endmodule

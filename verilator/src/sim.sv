@@ -31,8 +31,7 @@ module sim (
     output logic [COORD_BITS-1:0] h_total,
     output logic [COORD_BITS-1:0] v_total
 );
-  import globals_pkg::*;
-  import video_timing_pkg::*;
+  import app_pkg::*;
 
   assign red   = rgb_data[3*COLOR_BITS-1:2*COLOR_BITS];
   assign green = rgb_data[2*COLOR_BITS-1:COLOR_BITS];

@@ -15,10 +15,11 @@ MB_VERILATOR_OUT_DIR := $(MB_VERILATOR_OPT)_make_sdl2
 sim: sim.exe
 
 %.exe: %.mk
+	rm -f $(MB_VERILATOR_OUT_DIR)/*.d
 	make -C $(MB_VERILATOR_OUT_DIR) -f V$<
 
 %.mk: $(MB_VERILATOR_PROJ_SRC_PATH)%.sv
-	verilator $(VFLAGS) -Mdir $(MB_VERILATOR_OUT_DIR) -I$(MB_APP_HDL_PATH) -I$(MB_VERILATOR_PROJ_SRC_PATH) \
+	verilator $(VFLAGS) -Mdir $(MB_VERILATOR_OUT_DIR) -I$(MB_APP_HDL_PATH) -I$(MB_LIB_HDL_PATH) -I$(MB_VERILATOR_PROJ_SRC_PATH) \
 	    -cc $< --exe $(MB_VERILATOR_PROJ_SRC_PATH)$(basename $@).cpp -o $(basename $@) \
 		-CFLAGS "-std=c++17" \
 		-CFLAGS "$(SDL_CFLAGS)" \

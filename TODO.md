@@ -27,6 +27,8 @@
   - [x] formatting
   - [x] linting
   - [x] tests
+- Support internal mapping of components/modules to target-specific bit widths
+- Support library hdl, application hdl and target hdl via domain-level packages
 
 ## Maybe
 
@@ -38,3 +40,5 @@
   - [ ] Support Tang Nano 20K
 
 ## Todo
+
+- [ ] Support Petalinux

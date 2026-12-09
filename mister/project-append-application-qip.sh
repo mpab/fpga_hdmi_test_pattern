@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
 FP=$(realpath $0) ; PTH=$(dirname "${FP}") ; _ENV_SH="${PTH}/_env.sh" ; . "${_ENV_SH}"
 
@@ -16,9 +16,17 @@ if [ -f "${APPLICATIONS_QIP}" ]; then
     exit
 fi
 
+append_hdl_folder () {
+  find "$1" -iname "*.sv" -exec echo "set_global_assignment -name SYSTEMVERILOG_FILE {}" \; >> "${APPLICATIONS_QIP}"
+  find "$1" -iname "*.v" -exec echo "set_global_assignment -name SYSTEMVERILOG_FILE {}" \; >> "${APPLICATIONS_QIP}"
+  pinf "added $1*.sv to ${APPLICATIONS_QIP}\n"
+}
+
 echo "" >> "${APPLICATIONS_QIP}"
-find "../../hdl/" -iname "*.sv" -exec echo "set_global_assignment -name SYSTEMVERILOG_FILE {}" \; >> "${APPLICATIONS_QIP}"
-pinf "added ../../*.sv to ${APPLICATIONS_QIP}\n"
+# TODO: use env settings?
+append_hdl_folder "../../app/hdl/"
+append_hdl_folder "../../lib/hdl/"
+append_hdl_folder "../../mister/hdl/"
 
 if [ ! -f "${FILES_QIP}-bak" ]; then
     cp "${FILES_QIP}" "${FILES_QIP}-bak"

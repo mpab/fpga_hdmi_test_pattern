@@ -14,11 +14,12 @@ TEST_DATA_PATH := $(TEST_PATH)test_data/
 test: test.exe
 
 %.exe: %.mk
+	rm -f $(OBJ_DIR)/*.d
 	make -C $(OBJ_DIR) -f V$<
 
 %.mk: $(TEST_SRC_PATH)%.sv
 	mkdir -p $(TESTS_OUT_PDIR)
-	verilator $(VFLAGS) -Mdir $(OBJ_DIR) -I$(TEST_SRC_PATH) -I$(MB_APP_HDL_PATH) -I$(MB_MISTER_PLATFORM_HDL_PATH) \
+	verilator $(VFLAGS) -Mdir $(OBJ_DIR) -I$(TEST_SRC_PATH) -I$(MB_APP_HDL_PATH) -I$(MB_LIB_HDL_PATH) -I$(MB_MISTER_PLATFORM_HDL_PATH) \
 	    -cc $< --exe $(TEST_SRC_PATH)$*.cpp -o $*.exe \
 		-CFLAGS "$(CFLAGS)"
 

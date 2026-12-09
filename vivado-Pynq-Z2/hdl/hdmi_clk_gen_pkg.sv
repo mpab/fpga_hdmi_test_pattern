@@ -4,7 +4,7 @@
 //              PYNQ-Z2 (Zynq-7020 -1, 125 MHz sysclk).
 // ============================================================================
 package hdmi_clk_gen_pkg;
-  import globals_pkg::*;
+
   typedef struct packed {
     logic [15:0] clkfb_reg1;  // Addr 0x14: CLKFBOUT ClkReg1 (M)
     logic [15:0] clkfb_reg2;  // Addr 0x15: CLKFBOUT ClkReg2 (M)
@@ -62,10 +62,10 @@ package hdmi_clk_gen_pkg;
 
   function automatic mmcm_drp_cfg_t get_mmcm_cfg(input logic [1:0] mode);
     unique case (mode)
-      RES_640x480_60:  return MMCM_DRP_CFG[RES_640x480_60];
-      RES_800x600_60:  return MMCM_DRP_CFG[RES_800x600_60];
-      RES_1024x768_60: return MMCM_DRP_CFG[RES_1024x768_60];
-      RES_1280x720_60: return MMCM_DRP_CFG[RES_1280x720_60];
+      video_timing_pkg::RES_640x480_60:  return MMCM_DRP_CFG[video_timing_pkg::RES_640x480_60];
+      video_timing_pkg::RES_800x600_60:  return MMCM_DRP_CFG[video_timing_pkg::RES_800x600_60];
+      video_timing_pkg::RES_1024x768_60: return MMCM_DRP_CFG[video_timing_pkg::RES_1024x768_60];
+      video_timing_pkg::RES_1280x720_60: return MMCM_DRP_CFG[video_timing_pkg::RES_1280x720_60];
     endcase
   endfunction
 

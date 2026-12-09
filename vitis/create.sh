@@ -6,8 +6,9 @@ run_tcl_script () {
   mkdir -p "${MB_VITIS_OUT_PATH}"
   cd "${MB_VITIS_OUT_PATH}" || exit
   vitis_tcl "${1}"
-  cp_tcl_artifacts
-  exit
+  local rc=$?
+  [ "$rc" -eq 0 ] && cp_tcl_artifacts
+  exit "$rc"
 }
 
 run_python_script () {
@@ -15,8 +16,9 @@ run_python_script () {
   cd "${MB_APP_OUT_PDIR}" || exit
   pinf "${MB_XILINX_VERSION} - ${1}\n"
   vitis_python "${1}"
-  cp_python_artifacts
-  exit
+  local rc=$?
+  [ "$rc" -eq 0 ] && cp_python_artifacts
+  exit "$rc"
 }
 
 # use tcl if $MB_TCL_PY_CUTOVER_OPT > $MB_XILINX_VERSION_VAL
@@ -35,9 +37,10 @@ create_python_version() {
   [ -f "${SCRIPT_FP}" ] && run_python_script "${SCRIPT_FP}"
 }
 
-[ -f "${MB_VITIS_FSBL_ELF_FP}" ] && pwrn "found ${MB_VITIS_FSBL_ELF_FP}\n" && exit
-[ ! -f "${MB_VIVADO_XSA_FP}" ] && perr "missing ${MB_VIVADO_XSA_FP}\n" && exit
+[ -f "${MB_VITIS_FSBL_ELF_FP}" ] && pwrn "found ${MB_VITIS_FSBL_ELF_FP}\n" && exit 0
+[ ! -f "${MB_VIVADO_XSA_FP}" ] && perr "missing ${MB_VIVADO_XSA_FP}\n" && exit 1
 
 create_tcl_if_cutover
 create_python_version
 perr "no valid create script\n"
+exit 1

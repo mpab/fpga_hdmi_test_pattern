@@ -10,6 +10,7 @@ Generated build output stays under out/tests/hdl.
 """
 
 import csv
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -22,6 +23,33 @@ REPORT = EXE.parent / "results.md"
 DATA_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else MAKE_DIR / "test_data"
 SAMPLES_CSV = DATA_DIR / "expected_samples.csv"
 RESET_CSV = DATA_DIR / "expected_reset.csv"
+
+# The fixture CSVs keep the original 8-bit channel pixel values. The model may
+# now emit wider channels, so compare the low fixture-width channel values.
+FIXTURE_COLOR_BITS = 8
+
+
+def get_color_bits() -> int:
+    text = (PROJECT_ROOT / "app" / "hdl" / "app_pkg.sv").read_text(encoding="utf-8")
+    match = re.search(r"\blocalparam\s+int\s+COLOR_BITS\s*=\s*(\d+)\s*;", text)
+    if not match:
+        raise RuntimeError("could not read COLOR_BITS from app_pkg.sv")
+    return int(match.group(1))
+
+
+ACTUAL_COLOR_BITS = get_color_bits()
+
+
+def normalize_rgb(value: int, actual_bits: int, fixture_bits: int = FIXTURE_COLOR_BITS) -> int:
+    actual_mask = (1 << actual_bits) - 1
+    fixture_mask = (1 << fixture_bits) - 1
+    red = (value >> (2 * actual_bits)) & actual_mask
+    green = (value >> actual_bits) & actual_mask
+    blue = value & actual_mask
+    red &= fixture_mask
+    green &= fixture_mask
+    blue &= fixture_mask
+    return (red << (2 * fixture_bits)) | (green << fixture_bits) | blue
 
 SAMPLE_FIELDS = [
     "beam_x",
@@ -166,9 +194,14 @@ def main() -> int:
             label = f"res={res} pattern={pattern} tick={tick}"
             row_ok = True
             for field in SAMPLE_FIELDS:
-                if expected[field] != actual[field]:
+                actual_value = actual[field]
+                if field == "rgb_data":
+                    actual_value = normalize_rgb(
+                        actual_value, ACTUAL_COLOR_BITS, FIXTURE_COLOR_BITS
+                    )
+                if expected[field] != actual_value:
                     print(
-                        f"FAIL {label} {field}: expected={expected[field]} actual={actual[field]}"
+                        f"FAIL {label} {field}: expected={expected[field]} actual={actual_value}"
                     )
                     failure_rows.append(
                         (res, pattern, tick, field, expected[field], actual[field])
