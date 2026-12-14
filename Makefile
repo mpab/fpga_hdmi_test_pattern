@@ -14,16 +14,23 @@ ALL_DIRS := . $(wildcard */.)
 PROJ_DIRS := verilator vivado vitis mister
 TEST_DIRS := $(wildcard ./tests/*)
 ACTION_DIRS := $(PROJ_DIRS) $(TEST_DIRS)
-
-PROJECTS: verilator xilinx mister
-.PHONY: $(PROJECTS)
-all: $(PROJECTS)
+PROJECTS := verilator xilinx mister
 
 ########################################################################
 ############################# Targets ##################################
 ########################################################################
 
 ##@ Targets
+
+.PHONY: $(PROJECTS)
+all: $(PROJECTS) ## build all $(PROJECTS)
+
+.PHONY: show_vars
+show_vars: ## show $PROJ_DIRS, $PROJECTS, $ACTION_DIRS, $TEST_DIRS
+	@echo "PROJ_DIRS ${PROJ_DIRS}"
+	@echo "PROJECTS ${PROJECTS}"
+	@echo "ACTION_DIRS ${ACTION_DIRS}"
+	@echo "TEST_DIRS ${TEST_DIRS}"
 
 .PHONY: verilator
 verilator: ## build verilator simulation target
