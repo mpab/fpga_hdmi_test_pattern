@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-SCRIPT_PATH="$(dirname $(dirname $(realpath ${BASH_SOURCE[0]})))/"
-cd "${SCRIPT_PATH}" || exit
+ENV_PATH="$(dirname $(dirname $(realpath ${BASH_SOURCE[0]})))/.env/"
 
-. "./env.sh"
+. "${ENV_PATH}env.sh"
 
 # print in declaration order
 while IFS= read -r LINE || [[ -n "$LINE" ]]; do
@@ -11,4 +10,4 @@ while IFS= read -r LINE || [[ -n "$LINE" ]]; do
   if [[ "${MB_}" == "MB_" ]]; then
     echo ${EV} ${!EV}
   fi
-done < "./env.sh"
+done < "${ENV_PATH}env.sh"

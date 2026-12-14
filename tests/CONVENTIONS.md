@@ -70,7 +70,7 @@ module test (
     output logic HSync,
     output logic VBlank,
     output logic VSync,
-    output logic [3*video_timing_pkg::COLOR_BITS-1:0] rgb_data
+    output logic [3*globals_pkg::COLOR_BITS-1:0] rgb_data
 );
   import globals_pkg::*;
 
@@ -83,7 +83,6 @@ The wrapper should reference the real module through the HDL include path, for e
 
 ```make
 -I$(MB_APP_HDL_PATH)
--I$(MB_LIB_HDL_PATH)
 -I$(MB_MISTER_PLATFORM_HDL_PATH)
 -I$(TEST_SRC_PATH)
 ```
@@ -197,12 +196,12 @@ Review criteria:
 
 ## Makefile contract
 
-A test Makefile should capture its paths from `env.mk` and its own location.
+A test Makefile should capture its paths from `.env/env.mk` and its own location.
 
 Typical structure:
 
 ```make
-env_mk := $(realpath $(dir $(lastword $(MAKEFILE_LIST)))../..)/env.mk
+env_mk := $(realpath $(dir $(lastword $(MAKEFILE_LIST)))../..)/.env/env.mk
 include $(env_mk)
 
 TEST_PATH := $(dir $(realpath $(firstword $(MAKEFILE_LIST))))

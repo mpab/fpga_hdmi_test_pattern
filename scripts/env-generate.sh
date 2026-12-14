@@ -31,20 +31,21 @@ MB_XILINX_ARCH_OPT="zynq"
 MB_VIVADO_CREATE_USING_BOARD_PART_OPT="1"
 
 # STRUCTURAL SETTINGS
-MB_APP_ROOT="$(dirname $(dirname $(realpath ${BASH_SOURCE[0]})))/"
-MB_PROJ_NAME="$(basename ${MB_APP_ROOT})"
+MB_WORKSPACE_ROOT="$(dirname $(dirname $(realpath ${BASH_SOURCE})))/"
+MB_ENV_PATH="${MB_WORKSPACE_ROOT}.env/"
+MB_WORKSPACE_NAME="$(basename ${MB_WORKSPACE_ROOT})"
 MB_OUT_OPT="out"
-MB_APP_OUT_PDIR="\${MB_APP_ROOT}\${MB_OUT_OPT}"
-MB_APP_HDL_PATH="\${MB_APP_ROOT}app/hdl/"
+MB_APP_OUT_PDIR="\${MB_WORKSPACE_ROOT}\${MB_OUT_OPT}"
+MB_APP_HDL_PATH="\${MB_WORKSPACE_ROOT}app/hdl/"
 check_path_exp MB_APP_HDL_PATH
-MB_LIB_HDL_PATH="\${MB_APP_ROOT}lib/hdl/"
+MB_LIB_HDL_PATH="\${MB_WORKSPACE_ROOT}lib/hdl/"
 check_path_exp MB_LIB_HDL_PATH
 
 # VIVADO VIVADO VIVADO VIVADO VIVADO VIVADO VIVADO VIVADO VIVADO VIVADO VIVADO VIVADO
 MB_VIVADO_OPT="vivado"
-MB_VIVADO_PROJ_PATH="\${MB_APP_ROOT}\${MB_VIVADO_OPT}/"
+MB_VIVADO_PROJ_PATH="\${MB_WORKSPACE_ROOT}\${MB_VIVADO_OPT}/"
 check_path_exp MB_VIVADO_PROJ_PATH
-MB_VIVADO_PLATFORM_DIR="\${MB_APP_ROOT}\${MB_VIVADO_OPT}-${MB_XILINX_PLATFORM_OPT}"
+MB_VIVADO_PLATFORM_DIR="\${MB_WORKSPACE_ROOT}\${MB_VIVADO_OPT}-${MB_XILINX_PLATFORM_OPT}"
 check_path_exp MB_VIVADO_PLATFORM_DIR
 MB_VIVADO_PLATFORM_HDL_PATH="\${MB_VIVADO_PLATFORM_DIR}/hdl/"
 check_path_exp MB_VIVADO_PLATFORM_HDL_PATH
@@ -67,7 +68,7 @@ MB_TCL_PY_CUTOVER_OPT="20230"
 
 # VITIS VITIS VITIS VITIS VITIS VITIS VITIS VITIS VITIS VITIS VITIS VITIS VITIS VITIS
 MB_VITIS_OPT="vitis"
-MB_VITIS_PROJ_PDIR="\${MB_APP_ROOT}\${MB_VITIS_OPT}"
+MB_VITIS_PROJ_PDIR="\${MB_WORKSPACE_ROOT}\${MB_VITIS_OPT}"
 MB_VITIS_PROJ_PATH="${MB_VITIS_PROJ_PDIR}/"
 check_path_exp MB_VITIS_PROJ_PATH
 MB_VITIS_OUT_DIR="\${MB_XILINX_PLATFORM_OPT}_\${MB_VITIS_OPT}_\${MB_XILINX_VERSION}"
@@ -104,19 +105,19 @@ MB_BOOT_BIN_FP="\${MB_BOOT_OUT_PATH}BOOT.bin"
 
 # PYNQ PYNQ PYNQ PYNQ PYNQ PYNQ PYNQ PYNQ PYNQ PYNQ PYNQ PYNQ PYNQ PYNQ PYNQ PYNQ PYNQ
 MB_PYNQ_OPT="pynq"
-MB_PYNQ_PROJ_PATH="\${MB_APP_ROOT}\${MB_PYNQ_OPT}/"
+MB_PYNQ_PROJ_PATH="\${MB_WORKSPACE_ROOT}\${MB_PYNQ_OPT}/"
 MB_PYNQ_IPYNB_TEMPLATE_FP="\${MB_PYNQ_PROJ_PATH}\${MB_PYNQ_OPT}.ipynb"
 MB_PYNQ_OUT_DIR="\${MB_XILINX_PLATFORM_OPT}_\${MB_PYNQ_OPT}_\${MB_XILINX_VERSION}"
 MB_PYNQ_OUT_PATH="\${MB_APP_OUT_PDIR}/\${MB_PYNQ_OUT_DIR}/"
-MB_PYNQ_HWH_FP="\${MB_PYNQ_OUT_PATH}\${MB_PROJ_NAME}.hwh"
-MB_PYNQ_BIT_FP="\${MB_PYNQ_OUT_PATH}\${MB_PROJ_NAME}.bit"
-MB_PYNQ_IPYNB_FP="\${MB_PYNQ_OUT_PATH}\${MB_PROJ_NAME}.ipynb"
+MB_PYNQ_HWH_FP="\${MB_PYNQ_OUT_PATH}\${MB_WORKSPACE_NAME}.hwh"
+MB_PYNQ_BIT_FP="\${MB_PYNQ_OUT_PATH}\${MB_WORKSPACE_NAME}.bit"
+MB_PYNQ_IPYNB_FP="\${MB_PYNQ_OUT_PATH}\${MB_WORKSPACE_NAME}.ipynb"
 
 # QUARTUS/MISTER QUARTUS/MISTER QUARTUS/MISTER QUARTUS/MISTER QUARTUS/MISTER QUARTUS/MISTER
 MB_MISTER_OPT="mister"
 MB_MISTER_TEMPLATE_OPT="Template_MiSTer"
 MB_MISTER_HOST_PROJECT_OPT="_PROJECT"
-MB_MISTER_PROJ_DIR="\${MB_APP_ROOT}\${MB_MISTER_OPT}"
+MB_MISTER_PROJ_DIR="\${MB_WORKSPACE_ROOT}\${MB_MISTER_OPT}"
 MB_MISTER_PROJ_PATH="\${MB_MISTER_PROJ_DIR}/"
 check_path_exp MB_MISTER_PROJ_PATH
 MB_MISTER_OUT_PATH="\${MB_APP_OUT_PDIR}/\${MB_MISTER_OPT}/"
@@ -140,7 +141,7 @@ fi
 
 MB_VERILATOR_OPT="verilator"
 
-MB_VERILATOR_PROJ_PATH="\${MB_APP_ROOT}\${MB_VERILATOR_OPT}/"
+MB_VERILATOR_PROJ_PATH="\${MB_WORKSPACE_ROOT}\${MB_VERILATOR_OPT}/"
 MB_VERILATOR_PROJ_SRC_PATH="${MB_VERILATOR_PROJ_PATH}src/"
 
 check_path_exp MB_VERILATOR_PROJ_PATH
@@ -163,8 +164,11 @@ MB_VERILATOR_TARGET_EXE_FP="\${MB_VERILATOR_OUT_PATH}sim.exe"
 
 # ---------------------------------------------------------------------------------------------------------------
 
+# generate environment files
+mkdir -p "${MB_ENV_PATH}"
+
 #MB_TEST_PATH="not a path"
-# unset MB_APP_ROOT
+# unset MB_WORKSPACE_ROOT
 
 check_illegal() {
   VNAME="$1"
@@ -243,8 +247,8 @@ generate_env_file() {
   done
 
   for EV in ${!MB_*}; do
-    if [[ $EV != MB_APP_ROOT ]] && \
-       [[ $EV != MB_PROJ_NAME ]] && \
+    if [[ $EV != MB_WORKSPACE_ROOT ]] && \
+       [[ $EV != MB_WORKSPACE_NAME ]] && \
        [[ $EV != *_OPT ]] && \
        [[ $EV != *_DIR ]] && \
        [[ $EV != *_PDIR ]] && \
@@ -256,7 +260,7 @@ generate_env_file() {
   done
 }
 
-ENV_FP=${MB_APP_ROOT}env.sh
+ENV_FP=${MB_ENV_PATH}env.sh
 if [ ! -f "${ENV_FP}" ]; then
   echo '#!/usr/bin/env bash' >> "${ENV_FP}"
   echo 'perr () { printf "\e[1m\e[31mERROR: $1\e[0m"; }' >> "${ENV_FP}"
@@ -266,13 +270,13 @@ if [ ! -f "${ENV_FP}" ]; then
   echo '(return 0 2>/dev/null) || { perr "$0 must be sourced\n"; exit; }' >> "${ENV_FP}"
   echo '[ -z "${XILINX_VERSION}" ] && perr "XILINX_VERSION not set\n" && return' >> "${ENV_FP}"
   echo '[ -z "${XILINX_BOARD_STORE_PATH}" ] && perr "XILINX_BOARD_STORE_PATH not set\n" && return' >> "${ENV_FP}"
+  echo 'MB_WORKSPACE_ROOT="$(dirname $(dirname $(realpath ${BASH_SOURCE})))/"' >> "${ENV_FP}"
   echo 'MB_XILINX_VERSION="${XILINX_VERSION}"' >> "${ENV_FP}"
   echo 'MB_XILINX_VERSION_MAJOR=$(echo "${MB_XILINX_VERSION}" | sed "s/\.[^=&]*//g")' >> "${ENV_FP}"
   echo 'MB_XILINX_VERSION_VAL=$(echo "${MB_XILINX_VERSION}" | sed "s/\.//g")' >> "${ENV_FP}"
   echo 'MB_XILINX_BOARD_STORE_PATH="${XILINX_BOARD_STORE_PATH}"' >> "${ENV_FP}"
   echo 'MB_DISTRO_NAME=$(uname -s | sed 's/-.*//')' >> "${ENV_FP}"
-  echo 'MB_APP_ROOT="$(dirname $(realpath ${BASH_SOURCE[0]}))/"' >> "${ENV_FP}"
-  echo 'MB_PROJ_NAME="$(basename ${MB_APP_ROOT})"' >> "${ENV_FP}"
+  echo 'MB_WORKSPACE_NAME="$(basename ${MB_WORKSPACE_ROOT})"' >> "${ENV_FP}"
   generate_env_file '' '=' "${ENV_FP}" 's/^-/-/g'
   pok "created ${ENV_FP}\n"
   chmod +x ${ENV_FP}
@@ -280,7 +284,7 @@ else
   pwrn "not overwriting ${ENV_FP}\n"
 fi
 
-ENV_FP=${MB_APP_ROOT}env.py
+ENV_FP=${MB_ENV_PATH}env.py
 if [ ! -f "${ENV_FP}" ]; then
   echo 'import os' >> "${ENV_FP}"
   echo 'import pathlib' >> "${ENV_FP}"
@@ -288,8 +292,8 @@ if [ ! -f "${ENV_FP}" ]; then
   echo 'MB_XILINX_MAJOR = MB_XILINX_VERSION.split(".")[0]' >> "${ENV_FP}"
   echo 'MB_XILINX_VERSION_VAL = MB_XILINX_VERSION.replace(".", "")' >> "${ENV_FP}"
   echo 'MB_XILINX_BOARD_STORE_PATH = os.getenv("XILINX_BOARD_STORE_PATH")' >> "${ENV_FP}"
-  echo 'MB_APP_ROOT = f"{pathlib.Path(__file__).resolve().parent.as_posix()}/"' >> "${ENV_FP}"
-  echo 'MB_PROJ_NAME = f"{pathlib.Path(MB_APP_ROOT).name}"' >> "${ENV_FP}"
+  echo 'MB_WORKSPACE_ROOT = f"{pathlib.Path(__file__).resolve().parent.parent.as_posix()}/"' >> "${ENV_FP}"
+  echo 'MB_WORKSPACE_NAME = f"{pathlib.Path(MB_WORKSPACE_ROOT).name}"' >> "${ENV_FP}"
   generate_env_file '' ' = f' "${ENV_FP}" 's/\$//g'
   pok "created ${ENV_FP}\n"
   chmod +x ${ENV_FP}
@@ -297,15 +301,15 @@ else
   pwrn "not overwriting ${ENV_FP}\n"
 fi
 
-ENV_FP=${MB_APP_ROOT}env.mk
+ENV_FP=${MB_ENV_PATH}env.mk
 if [ ! -f "${ENV_FP}" ]; then
   echo 'MB_XILINX_VERSION := $(XILINX_VERSION)' >> "${ENV_FP}"
   echo 'MB_XILINX_VERSION_MAJOR := $(word 1,$(subst ., ,$(MB_XILINX_VERSION)))' >> "${ENV_FP}"
   echo 'MB_XILINX_VERSION_VAL := $(subst .,,$(MB_XILINX_VERSION))' >> "${ENV_FP}"
   echo 'MB_XILINX_BOARD_STORE_PATH := $(XILINX_BOARD_STORE_PATH)' >> "${ENV_FP}"
-  echo 'MB_APP_ROOT := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))' >> "${ENV_FP}"
+  echo 'MB_WORKSPACE_ROOT := $(realpath $(dir $(lastword $(MAKEFILE_LIST)))/../)/' >> "${ENV_FP}"
   echo 'MB_DISTRO_NAME := $(shell uname -s | sed 's/-.*//')' >> "${ENV_FP}"
-  echo 'MB_PROJ_NAME := $(notdir $(patsubst %/,%,$(MB_APP_ROOT)))' >> "${ENV_FP}"
+  echo 'MB_WORKSPACE_NAME := $(notdir $(patsubst %/,%,$(MB_WORKSPACE_ROOT)))' >> "${ENV_FP}"
   generate_env_file '' ' := ' "${ENV_FP}" 's/\"//g'
   pok "created ${ENV_FP}\n"
   chmod +x ${ENV_FP}
@@ -313,14 +317,14 @@ else
   pwrn "not overwriting ${ENV_FP}\n"
 fi
 
-ENV_FP=${MB_APP_ROOT}env.tcl
+ENV_FP=${MB_ENV_PATH}env.tcl
 if [ ! -f "${ENV_FP}" ]; then
   echo 'set MB_XILINX_VERSION $::env(XILINX_VERSION)' >> "${ENV_FP}"
   echo 'set MB_XILINX_VERSION_VAL [string map {"." ""} ${MB_XILINX_VERSION}]' >> "${ENV_FP}"
   echo 'set MB_XILINX_VERSION_MAJOR [lindex [split ${MB_XILINX_VERSION} .] 0]' >> "${ENV_FP}"
   echo 'set MB_XILINX_BOARD_STORE_PATH $::env(XILINX_BOARD_STORE_PATH)' >> "${ENV_FP}"
-  echo 'set MB_APP_ROOT "[file dirname [file normalize [info script]]]/"' >> "${ENV_FP}"
-  echo 'set MB_PROJ_NAME "[file tail ${MB_APP_ROOT}]"' >> "${ENV_FP}"
+  echo 'set MB_WORKSPACE_ROOT "[file dirname [file dirname [file normalize [info script]]]]/"' >> "${ENV_FP}"
+  echo 'set MB_WORKSPACE_NAME "[file tail ${MB_WORKSPACE_ROOT}]"' >> "${ENV_FP}"
   generate_env_file 'set ' ' ' "${ENV_FP}" 's/^-/-/g'
   pok "created ${ENV_FP}\n"
   chmod +x ${ENV_FP}

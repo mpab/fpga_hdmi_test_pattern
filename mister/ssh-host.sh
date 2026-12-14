@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 FP=$(realpath $0) ; PTH=$(dirname "${FP}") ; _ENV_SH="${PTH}/_env.sh" ; . "${_ENV_SH}"
 
-REMOTE_HOST_FP="${MB_APP_ROOT}env/host_mister"
+REMOTE_HOST_FP="${MB_WORKSPACE_ROOT}.env/host_mister"
 
 unset FP_ERR
 check_fp () {

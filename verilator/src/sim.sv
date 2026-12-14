@@ -56,7 +56,7 @@ module sim (
   // one-hot to resolution selection
   // button press handler
   always @(posedge pixel_clk or negedge pixel_rst_n) begin
-    if (~pixel_rst_n) begin
+    if (!pixel_rst_n) begin
       // NOTE: these should be in synch
       btn_latch <= B0;
       res_sel   <= 0;

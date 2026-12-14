@@ -25,11 +25,11 @@ make -f gowin/Makefile
 
 ```text
 ├── docs              documentation
-├── env               environment variable scripts/helpers
-├── env.mk            make environment variables
-├── env.py            python environment variables
-├── env.sh            shell environment variables
-├── env.tcl           tcl environment variables
+├── .env              generated environment variable files
+├── .env/env.mk            make environment variables
+├── .env/env.py            python environment variables
+├── .env/env.sh            shell environment variables
+├── .env/env.tcl           tcl environment variables
 ├── hdl               application firmware for all platforms
 ├── mister            mister platform (DE10 Nano)
 ├── out               build artifacts (and generated projects)
@@ -75,7 +75,7 @@ quartus toolchain and quartus_sh on the path (version 17 recommended)
 
 #### mister platform (DE10 Nano) - interact with mister target
 
-Configure mister host in ./env/host_mister
+Configure mister host in ./.env/host_mister
 
 ```sh
 # ssh to mister host
@@ -103,7 +103,7 @@ Naming convention for platform-dependent project output.
 
 ## PYNQ Overlay - copy overlay artifacts
 
-Expects that a file: '${MB_APP_ROOT}/env/host_pynq' is present and is an ssh target.
+Expects that a file: '${MB_WORKSPACE_ROOT}.env/host_pynq' is present and is an ssh target.
 
 e.g.
 
@@ -121,20 +121,20 @@ xilinx@host.lan
 
 Environment variables are available to:
 
-- Makefiles via env.mk
-- Python scripts via env.py
-- Shell scripts via env.sh
-- tcl scripts via env.tcl
+- Makefiles via .env/env.mk
+- Python scripts via .env/env.py
+- Shell scripts via .env/env.sh
+- tcl scripts via .env/env.tcl
 
 All env vars are available to all toolchains (with some exclusions/exceptions).  
 To recreate (will not overwrite if env files exist).
 
 ```sh
-./env/generate.sh
+./scripts/env-generate.sh
 
 # to view
-make -f ./env/print.mk
-python ./env/print.py
-./env/print.sh
-tclsh ./env/print.tcl
+make -f ./scripts/env-print.mk
+python ./scripts/env-print.py
+./scripts/env-print.sh
+tclsh ./scripts/env-print.tcl
 ```

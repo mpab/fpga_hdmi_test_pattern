@@ -1,1 +1,1 @@
-source "[file dirname [file dirname [info script]]]/env.tcl"
+source "[file dirname [file dirname [info script]]]/.env/env.tcl"

@@ -1,6 +1,6 @@
 out/
 __pycache__/
-env/host_*
+.env/
 .Xil/
 obj_dir/
 *.jou

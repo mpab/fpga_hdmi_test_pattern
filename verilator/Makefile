@@ -18,6 +18,8 @@ $(MB_VERILATOR_TARGET_FP):
 clean:
 	@$(MB_VERILATOR_PROJ_PATH)clean.sh
 
+distclean: clean
+
 .PHONY: build
 build: $(MB_VERILATOR_TARGET_FP)
 

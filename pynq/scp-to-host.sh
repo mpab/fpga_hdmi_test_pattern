@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 FP=$(realpath $0) ; PTH=$(dirname "${FP}") ; _ENV_SH="${PTH}/_env.sh" ; . "${_ENV_SH}"
 
-REMOTE_HOST_FP="${MB_APP_ROOT}env/host_pynq"
+REMOTE_HOST_FP="${MB_WORKSPACE_ROOT}.env/host_pynq"
 
 unset FP_ERR
 check_fp () {
@@ -20,7 +20,7 @@ pinf "REMOTE_HOST=${REMOTE_HOST}\n"
 # the pyng folder structure and default xilinx account
 # are standardized, so these paths don't necessarily
 # need to be global env vars
-MB_PYNQ_OVERLAY_PATH="/home/xilinx/pynq/overlays/${MB_PROJ_NAME}/"
+MB_PYNQ_OVERLAY_PATH="/home/xilinx/pynq/overlays/${MB_WORKSPACE_NAME}/"
 MB_PYNQ_JUPYTER_NOTEBOOKS_PATH="/home/xilinx/jupyter_notebooks/"
 
 ssh "${REMOTE_HOST}" "mkdir -p ${MB_PYNQ_OVERLAY_PATH}"

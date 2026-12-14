@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-FP=$(realpath $0) ; PTH=$(dirname "${FP}") ; _ENV_SH="${PTH}/_env.sh" ; . "${_ENV_SH}"
+FP=$(realpath $0) ; PTH=$(dirname $(dirname "${FP}")) ; _ENV_SH="${PTH}/.env/env.sh" ; . "${_ENV_SH}"
 
 SDL_VDIR="SDL${MB_SDL_VER_OPT}_DIR"
 SDL_INC_PATH="${!SDL_VDIR}/include/"
@@ -31,8 +31,8 @@ CompileFlags:
     - -DMB_SDL_VER_OPT=${MB_SDL_VER_OPT}"
 )
 
-rm -rf "${MB_APP_ROOT}.clangd"
-echo "${DOT_CLANGD}" > "${MB_APP_ROOT}.clangd"
+rm -rf "${MB_WORKSPACE_ROOT}.clangd"
+echo "${DOT_CLANGD}" > "${MB_WORKSPACE_ROOT}.clangd"
 
-rm -rf "${MB_APP_ROOT}.clang-format"
-clang-format -style=llvm -dump-config > "${MB_APP_ROOT}.clang-format"
+rm -rf "${MB_WORKSPACE_ROOT}.clang-format"
+clang-format -style=llvm -dump-config > "${MB_WORKSPACE_ROOT}.clang-format"

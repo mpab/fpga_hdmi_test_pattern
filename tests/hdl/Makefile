@@ -1,4 +1,4 @@
-env_mk := $(realpath $(dir $(lastword $(MAKEFILE_LIST)))../..)/env.mk
+env_mk := $(realpath $(dir $(lastword $(MAKEFILE_LIST)))../..)/.env/env.mk
 include $(env_mk)
 
 VFLAGS := -O3 --x-assign fast --x-initial fast --noassert -Wno-fatal

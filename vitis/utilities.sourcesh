@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 (return 0 2>/dev/null) && QUIT="return" || QUIT="exit"
-[ -z "${MB_APP_ROOT}" ] && echo "bad MB_APP_ROOT" && $QUIT
+[ -z "${MB_WORKSPACE_ROOT}" ] && echo "bad MB_WORKSPACE_ROOT" && $QUIT
+
+# -------------- REFERENCE ONLY --------------
+# -------- FIXED AT PACKAGE/ENV LEVEL --------
+# --------------------------------------------
 
 # Xilinx's bundled cmake needs libssl.so.10/libcrypto.so.10. Its ldlibpath.sh
 # mis-detects this Ubuntu WSL host (unquoted ID=ubuntu in /etc/os-release and
@@ -64,6 +68,8 @@ vitis_python_env () {
   esac
 }
 
+# --------------------------------------------
+
 vitis_tcl () {
   unset XSCT_CMD
   command -v xsct &>/dev/null && export XSCT_CMD="xsct"
@@ -75,8 +81,7 @@ vitis_tcl () {
 
 vitis_python () {
   export PYTHONPYCACHEPREFIX="${MB_APP_OUT_PDIR}/__pycache__"
-  # CMake/libssl workaround
-  vitis_python_env
+  # vitis_python_env
   vitis -s "${1}" | grep -E 'ERROR:|WARNING:|INFO:|OK:'
   return ${PIPESTATUS[0]}
 }

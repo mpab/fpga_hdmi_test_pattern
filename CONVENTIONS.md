@@ -4,7 +4,7 @@
 
 - No PowerShell scripts.
 - Use Makefiles, shell scripts, TCL, and Python.
-- Environment variables come from `env.sh`, `env.mk`, `env.tcl`, and `env.py`.
+- Environment variables come from `.env/env.sh`, `.env/env.mk`, `.env/env.tcl`, and `.env/env.py`.
 - Prefer implicit port matching when names/types match project-wide; use explicit connections only for cross-domain mapping.
 - Keep generated code and binary artifacts out of the source tree (should be in ./out/..)
 - Tests
@@ -20,21 +20,21 @@
 
 Environment variables are available in:
 
-- `./env.sh`
-- `./env.mk`
-- `./env.tcl`
-- `./env.py`
+- `./.env/env.sh`
+- `./.env/env.mk`
+- `./.env/env.tcl`
+- `./.env/env.py`
 
 These are generated from:
 
 ```sh
-./env/generate.sh
+./scripts/env-generate.sh
 ```
 
-Makefiles should source `env.mk` rather than hard-code environment values.
+Makefiles should source `.env/env.mk` rather than hard-code environment values.
 
-Host-specific files matching the stem `env/host_*` are user-configured and by default are not be versioned as they can contain sensitive information.
-Other `host_*` files (`mister/host_mister`, `pynq/host_pynq`, ...) are examples which should be copied to /env/host_* by the user and edited as required.
+Host-specific files matching the stem `.env/host_*` are user-configured and by default are not be versioned as they can contain sensitive information.
+Other `host_*` files (`mister/host_mister`, `pynq/host_pynq`, ...) are examples which should be copied to ./.env/host_* by the user and edited as required.
 
 ## Coding Standards: SystemVerilog
 

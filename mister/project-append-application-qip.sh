@@ -17,8 +17,13 @@ if [ -f "${APPLICATIONS_QIP}" ]; then
 fi
 
 append_hdl_folder () {
-  find "$1" -iname "*.sv" -exec echo "set_global_assignment -name SYSTEMVERILOG_FILE {}" \; >> "${APPLICATIONS_QIP}"
-  find "$1" -iname "*.v" -exec echo "set_global_assignment -name SYSTEMVERILOG_FILE {}" \; >> "${APPLICATIONS_QIP}"
+  # exclude project reference and adapter sources:
+  # - reference-* are template/reference HDL, not build sources.
+  # - mycore.v is copied to out/mister/rtl by project-replace-core.sh and
+  #   is already referenced by files.qip; appending it duplicates the module.
+  find "$1" -type f \( -iname "*.sv" -o -iname "*.v" \) \
+    -not -iname "reference-*" -not -iname "mycore.v" \
+    -exec echo "set_global_assignment -name SYSTEMVERILOG_FILE {}" \; >> "${APPLICATIONS_QIP}"
   pinf "added $1*.sv to ${APPLICATIONS_QIP}\n"
 }
 
