@@ -12,7 +12,7 @@ include $(env_mk)
 
 ALL_DIRS := . $(wildcard */.)
 PROJ_DIRS := verilator vivado vitis mister
-TEST_DIRS := $(wildcard ./tests/*)
+TEST_DIRS := $(wildcard ./tests/*/)
 ACTION_DIRS := $(PROJ_DIRS) $(TEST_DIRS)
 PROJECTS := verilator xilinx mister
 
